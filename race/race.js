@@ -46,7 +46,7 @@
     if (m.t === 'ready') readyScreen(m);
     else if (m.t === 'pos') { const r = S.racers[m.id]; if (r && m.id !== net.myId) { r.tx = m.x; r.ty = m.y; r.st = m.s; } }
     else if (m.t === 'fin') { S.fin[m.id] = m.place; if (m.id === net.myId) me.place = m.place; toast(nameOf(m.id) + ' وصل المركز ' + m.place); }
-    else if (m.t === 'result') { S.scores = m.scores; cancelAnimationFrame(raf); running = false; resultScreen(m); }
+    else if (m.t === 'result') { FG.sfx('win'); S.scores = m.scores; cancelAnimationFrame(raf); running = false; resultScreen(m); }
   }
   const pl = (id) => net.players.find((p) => p.id === id) || { name: '؟', avatar: '🐪', color: '#fff' };
   const nameOf = (id) => pl(id).name;
@@ -86,7 +86,7 @@
     const cssW = cv.clientWidth || 360; const cssH = Math.round(cssW * 0.92);
     cv.style.height = cssH + 'px'; cv.width = Math.round(cssW * r); cv.height = Math.round(cssH * r); W = cv.width; H = cv.height;
   }
-  function jump() { if (!running || performance.now() < goAt || me.done) return; if (me.y === 0 && me.stumble <= 0) { me.vy = 900; me.jumps++; } }
+  function jump() { if (!running || performance.now() < goAt || me.done) return; if (me.y === 0 && me.stumble <= 0) { me.vy = 900; me.jumps++; FG.sfx('jump'); } }
 
   let last = 0, ghostT = 0;
   function loop(now) {

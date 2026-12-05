@@ -106,11 +106,11 @@
       case 'undo': S.strokes.pop(); redraw(); break;
       case 'chat': feed(nameOf(m.id) + ': ' + m.g); break;
       case 'ok': S.scores = m.scores; S.guessed[m.id] = true;
-        feed('🎉 ' + nameOf(m.id) + ' خمّن الكلمة! +' + m.pts, 'ok');
+        FG.sfx('ok'); feed('🎉 ' + nameOf(m.id) + ' خمّن الكلمة! +' + m.pts, 'ok');
         if (m.id === net.myId) { const i = $('#gi'); if (i) { i.disabled = true; i.value = ''; i.placeholder = 'أحسنت! جاوبت صح ✅'; } }
         break;
       case 'end': S.scores = m.scores; clearInterval(S.tick); revealScreen(m); break;
-      case 'final': S.scores = m.scores; clearInterval(S.tick); finalScreen(); break;
+      case 'final': FG.sfx('win'); S.scores = m.scores; clearInterval(S.tick); finalScreen(); break;
     }
   }
   const nameOf = (id) => (net.players.find((p) => p.id === id) || { name: '؟' }).name;

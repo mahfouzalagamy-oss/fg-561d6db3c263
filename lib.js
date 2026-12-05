@@ -173,5 +173,13 @@
   }
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-  window.FG = { h, $, rnd, lobby, screen, scoreboard, norm, shuffle, AVATARS, COLORS, createNet };
+  
+  let AC=null;
+  function sfx(kind){try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const T={ok:[[660,.09],[880,.12]],bad:[[220,.15],[160,.2]],win:[[523,.12],[659,.12],[784,.12],[1047,.3]],tap:[[440,.05]],key:[[784,.1],[988,.1],[1319,.25]],jump:[[300,.06],[480,.08]]}[kind]||[];
+    let t=AC.currentTime;T.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=kind==='bad'?'sawtooth':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.9;});
+  }catch(e){}}
+  document.addEventListener('pointerdown',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}},{once:true});
+  window.FG = { sfx, h, $, rnd, lobby, screen, scoreboard, norm, shuffle, AVATARS, COLORS, createNet };
 })();

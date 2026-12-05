@@ -20,3 +20,7 @@
 .hold.on{background:linear-gradient(180deg,#6fe3b4,#1fb985);box-shadow:0 5px 0 #0f8a62}
 .bar{height:16px;border-radius:10px;background:#e8e0f8;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb703,#ff7a1f);width:0;transition:width .2s}
 .stg{display:flex;justify-content:center;gap:8px;margin:2px 0 10px}.stg span{width:34px;height:8px;border-radius:6px;background:rgba(255,255,255,.3)}.stg span.on{background:#ffd166}
+
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,10,40,.15),rgba(5,10,40,.55)),url(pearl.webp) center/cover;z-index:0}
+.scene.s2:before{filter:hue-rotate(60deg) saturate(1.1)}.scene.s3:before{filter:hue-rotate(-50deg) brightness(.85)}
+.scene>*{position:relative;z-index:1}.scene .bub{position:absolute}

@@ -58,10 +58,10 @@
   function onMsg(m) {
     if (m.t === 'stage') stage(m);
     else if (m.t === 'secret') secret(m);
-    else if (m.t === 'prog1') { if (ui.seq) { ui.seq.forEach((e, i) => e.className = i < m.in.length ? 'on' : 'q'); if (!m.ok) toast('❌ ' + pl(m.who).name + ' غلط! نبدأ من جديد'); } }
-    else if (m.t === 'prog2') { if (ui.lev) renderLev(m.pulled); if (!m.ok) toast('❌ الترتيب غلط! ' + pl(m.who).name + ' سحب بدري. نعيد'); }
+    else if (m.t === 'prog1') { if (ui.seq) { ui.seq.forEach((e, i) => e.className = i < m.in.length ? 'on' : 'q'); if (!m.ok) { toast('❌ ' + pl(m.who).name + ' غلط! نبدأ من جديد'); FG.sfx('bad'); } else FG.sfx('ok'); } }
+    else if (m.t === 'prog2') { if (ui.lev) renderLev(m.pulled); if (!m.ok) { toast('❌ الترتيب غلط! ' + pl(m.who).name + ' سحب بدري. نعيد'); FG.sfx('bad'); } else FG.sfx('key'); }
     else if (m.t === 'prog') { if (ui.bar) { ui.bar.style.width = m.v * 100 + '%'; ui.cnt.textContent = m.n + '/' + net.players.length + ' ضاغطين'; } }
-    else if (m.t === 'win') win(m);
+    else if (m.t === 'win') { FG.sfx('win'); win(m); }
   }
   function stage(m) {
     my = {}; ui = {};

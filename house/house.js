@@ -18,7 +18,7 @@
     tub: ['🛁', 'فقاعات! لا شي'], mirror: ['🪞', 'مرآة'], duck: ['🦆', 'بطة مطاط تقول كواك'],
     books: ['📚', 'رف الكتب'], safe: ['🔐', 'الخزنة'], pc: ['💻', 'كمبيوتر مقفل بكلمة سر'],
   };
-  const HINTS = ['ابحثوا في كل غرفة. المفتاح الأول مخبّأ في مكان فيه حلويات 🍪', 'تحت شي مريح للجلوس ممكن تلقون أداة 🪛 تفتح صندوق الألعاب', 'الخزنة تحتاج 3 أرقام: اللوحة والمنبه والكتب. كل رقم يشوفه أول واحد يلمسه فقط، تبادلوا الأرقام!', 'اكتبوا الأرقام بالترتيب: الصالة ثم غرفة النوم ثم المكتب'];
+  const HINTS = ['ابحثوا في كل غرفة. المفتاح الأول مخبّأ في غرض عادي، جربوا الأغراض الصغيرة', 'في مكان ما أداة 🪛 تفتح الشي المقفول بالمسامير', 'الخزنة تحتاج 3 أرقام: اللوحة والمنبه والكتب. كل رقم يشوفه أول واحد يلمسه فقط، تبادلوا الأرقام!', 'اكتبوا الأرقام بالترتيب: الصالة ثم غرفة النوم ثم المكتب'];
   let S = { keys: 0, tool: false, opened: {}, seen: {}, t0: 0, finds: {} }, notes = {}, noteEl, keysEl, toolEl, houseEl, pending = null;
 
   lobby({ key: 'house', title: 'مفاتيح البيت', icon: '🔑', tag: 'تعاونوا وابحثوا عن المفاتيح الثلاثة لتفتحوا الباب', min: 2, max: 8, root, onReady: start });
@@ -32,7 +32,7 @@
   const nm = (id) => (net.players.find((p) => p.id === id) || { name: '؟', avatar: '' });
 
   /* host */
-  function hostInit() { host = { code: [1 + rnd(9), rnd(10), rnd(10)], hint: 0, done: false }; }
+  function hostInit() { host = { k1: shuffle(['jar', 'plant', 'pan', 'lamp', 'ball', 'tea'])[0], tool: shuffle(['sofa', 'bed', 'blocks', 'tub', 'shirt'])[0], k2: shuffle(['toybox', 'pc', 'duck', 'fridge'])[0], code: [1 + rnd(9), rnd(10), rnd(10)], hint: 0, done: false }; }
   function pub() { return { keys: S.keys, tool: S.tool, opened: S.opened, seen: S.seen, finds: S.finds }; }
   function toastTo(id, t) { net.sendTo(id, { t: 'toast', x: t }); }
   function hostMsg(from, m) {
@@ -51,12 +51,12 @@
   function find(id) { S.finds[id] = (S.finds[id] || 0) + 1; }
   function tap(from, id) {
     const st = (ev) => net.bcast({ t: 'state', s: pub(), ev, who: from });
-    if (id === 'jar') { if (!S.opened.jar) { S.opened.jar = 1; S.keys++; find(from); st('jar'); } else toastTo(from, 'البرطمان فاضي الحين 🍪'); return; }
-    if (id === 'sofa') { if (!S.tool) { S.tool = true; S.opened.sofa = 1; find(from); st('sofa'); } else toastTo(from, 'ما فيه غير فتات البسكويت'); return; }
-    if (id === 'toybox') {
-      if (S.opened.toybox) return toastTo(from, 'الصندوق فاضي الحين');
-      if (!S.tool) return toastTo(from, '🔒 الصندوق مثبّت بمسامير! نحتاج أداة');
-      S.opened.toybox = 1; S.keys++; find(from); st('toybox'); return;
+    if (id === host.k1) { if (!S.opened[id]) { S.opened[id] = 1; S.keys++; find(from); st(id); } else toastTo(from, 'فاضي الحين'); return; }
+    if (id === host.tool) { if (!S.tool) { S.tool = true; S.opened[id] = 1; find(from); st(id); } else toastTo(from, 'ما فيه غير غبار'); return; }
+    if (id === host.k2) {
+      if (S.opened[id]) return toastTo(from, 'فاضي الحين');
+      if (!S.tool) return toastTo(from, '🔒 هذا مقفول بمسامير! نحتاج أداة');
+      S.opened[id] = 1; S.keys++; find(from); st(id); return;
     }
     const digits = { painting: 0, clock: 1, books: 2 };
     if (id in digits) {
@@ -74,10 +74,10 @@
   function onMsg(m) {
     if (m.t === 'state') {
       const prev = S; S = Object.assign(S, m.s); update(m.ev, m.who);
-    } else if (m.t === 'toast') toast(m.x);
+    } else if (m.t === 'toast') { toast(m.x); FG.sfx(/❌|🔒|مقفول/.test(m.x) ? 'bad' : 'tap'); }
     else if (m.t === 'note') { notes[m.pos] = m.d; toast('📝 سجّلت رقم! (الخانة ' + m.pos + ')'); update(); }
     else if (m.t === 'keypad') keypad();
-    else if (m.t === 'win') win(m);
+    else if (m.t === 'win') { FG.sfx('win'); win(m); }
   }
   function toast(t) { const e = h('div', { class: 'toast' }, t); document.body.append(e); setTimeout(() => e.remove(), 2600); }
 
@@ -104,8 +104,10 @@
     toolEl.textContent = S.tool ? '🎒 🪛 مفك' : '🎒 فاضية';
     for (const id in S.opened) { const e = $('#i-' + id); if (e) e.classList.add('done'); }
     if (ev) { const e = $('#i-' + ev); if (e) { e.classList.remove('new'); void e.offsetWidth; e.classList.add('new'); } }
-    if (ev === 'jar' || ev === 'toybox' || ev === 'safe') toast('🔑 ' + nm(who).name + ' لقى مفتاح! (' + S.keys + '/3)');
-    if (ev === 'sofa') toast('🪛 ' + nm(who).name + ' لقى مفك تحت المخدة!');
+    if (S.keys > (S.pk || 0)) { FG.sfx('key'); toast('🔑 ' + nm(who).name + ' لقى مفتاح! (' + S.keys + '/3)'); }
+    else if (S.tool && !S.pt) { FG.sfx('ok'); toast('🪛 ' + nm(who).name + ' لقى مفك!'); }
+    else if (ev) FG.sfx('tap');
+    S.pk = S.keys; S.pt = S.tool;
     const n = [1, 2, 3].map((i) => (notes[i] != null ? notes[i] : '؟')).join(' - ');
     const seenMine = Object.keys(notes).length;
     noteEl.textContent = '📝 دفتري (كود الخزنة): ' + n + (seenMine < 3 ? '   —   اسألوا بعض عن الأرقام الناقصة' : '');

@@ -83,7 +83,7 @@
   }
   function sizeCanvas() {
     const r = Math.min(window.devicePixelRatio || 1, 2);
-    const cssW = cv.clientWidth || 360; const cssH = Math.round(cssW * 0.78);
+    const cssW = cv.clientWidth || 360; const cssH = Math.round(cssW * 0.92);
     cv.style.height = cssH + 'px'; cv.width = Math.round(cssW * r); cv.height = Math.round(cssH * r); W = cv.width; H = cv.height;
   }
   function jump() { if (!running || performance.now() < goAt || me.done) return; if (me.y === 0 && me.stumble <= 0) { me.vy = 900; me.jumps++; } }

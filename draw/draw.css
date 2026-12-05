@@ -1,0 +1,15 @@
+.cv-wrap{position:relative;background:#fffdf6;border-radius:20px;box-shadow:0 10px 24px rgba(20,0,60,.35),inset 0 0 0 4px #ffd166;overflow:hidden;aspect-ratio:1/1;width:100%}
+canvas{width:100%;height:100%;display:block;touch-action:none;background:
+ repeating-linear-gradient(0deg,transparent 0 31px,rgba(120,100,180,.06) 31px 32px)}
+.word{text-align:center;font-weight:900;font-size:26px;letter-spacing:4px;color:#fff;margin:8px 0;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.word.big{background:#fff;color:var(--acc2);border-radius:16px;padding:6px;letter-spacing:0;text-shadow:none}
+.tools{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sw.sel{transform:scale(1.25);border-color:#222}
+.tb{font-size:22px;background:#fff;border:0;border-radius:12px;width:44px;height:40px;box-shadow:0 3px 0 #cfc5ee}
+.tb.sel{background:#e5dcff}
+.feed{background:rgba(255,255,255,.92);border-radius:16px;padding:8px 10px;height:110px;overflow:auto;margin:10px 0 8px;font-size:15px}
+.feed div{padding:2px 0}.feed .ok{color:#0a9b8e;font-weight:800}.feed .sys{color:#8b80a8}
+.guess{display:flex;gap:8px}.guess input{flex:1}
+.choose{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.reveal{text-align:center}.reveal .w{font-size:34px;font-weight:900;color:var(--acc2);margin:6px 0}

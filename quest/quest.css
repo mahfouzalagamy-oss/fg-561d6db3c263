@@ -1,0 +1,22 @@
+.scene{border-radius:24px;padding:14px;text-align:center;color:#fff;box-shadow:0 12px 26px rgba(20,0,60,.4);background:linear-gradient(180deg,#0b3d6b,#1a7fa8 60%,#f2d49b);position:relative;overflow:hidden}
+.scene.s2{background:linear-gradient(180deg,#3b1d5e,#7a3a8f 60%,#d9a066)}
+.scene.s3{background:linear-gradient(180deg,#1a1a40,#3a2f7a 55%,#e8b64c)}
+.scene .big{font-size:70px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35));animation:bob 2.4s ease-in-out infinite}
+.scene h2{margin:4px 0}.scene p{margin:4px 0 8px;opacity:.95}
+.bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.25);animation:rise 6s linear infinite}
+@keyframes rise{from{transform:translateY(40px);opacity:.8}to{transform:translateY(-260px);opacity:0}}
+.panel{background:#fff;border-radius:22px;padding:14px;margin-top:12px;color:var(--ink);text-align:center;box-shadow:0 8px 20px rgba(20,0,60,.25)}
+.seq{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.seq span{font-size:34px;background:#f0eaff;border-radius:14px;padding:6px 10px;min-width:54px}
+.seq span.on{background:#c8f4e6}.seq span.q{opacity:.5}
+.syms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.syms button{font-size:40px;padding:12px;border-radius:18px;border:0;background:#efe8ff;box-shadow:0 4px 0 #cfc5ee}
+.syms button:active{transform:translateY(3px)}
+.numb{font-size:90px;font-weight:900;color:var(--acc2);line-height:1}
+.lev{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.lev div{width:54px;height:80px;border-radius:14px;background:#e8e0f8;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:26px}
+.lev div.pulled{background:#b6f0d9;align-items:flex-start;padding-top:6px}
+.hold{width:100%;font-size:26px;padding:34px 10px;border-radius:26px;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold.on{background:linear-gradient(180deg,#6fe3b4,#1fb985);box-shadow:0 5px 0 #0f8a62}
+.bar{height:16px;border-radius:10px;background:#e8e0f8;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb703,#ff7a1f);width:0;transition:width .2s}
+.stg{display:flex;justify-content:center;gap:8px;margin:2px 0 10px}.stg span{width:34px;height:8px;border-radius:6px;background:rgba(255,255,255,.3)}.stg span.on{background:#ffd166}
